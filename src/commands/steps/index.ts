@@ -11,9 +11,8 @@ import { runStep8 } from './08-hosts-file.js'
 import { runStep9 } from './09-editor-extensions.js'
 import { runStep10 } from './10-ngrok.js'
 import { runStep11 } from './11-cognito.js'
-import { runStep12 } from './12-conductor-registry-login.js'
-import { runStep13 } from './13-dev-environment.js'
-import { runStep14 } from './14-agent-skills.js'
+import { runStep12 } from './12-dev-environment.js'
+import { runStep13 } from './13-agent-skills.js'
 
 export type TaskRunner = (config: SetupConfig, onProgress: ProgressCallback) => Promise<TaskResult>
 
@@ -31,5 +30,4 @@ export const TASK_RUNNERS: Record<number, TaskRunner> = {
   11: runStep11,
   12: runStep12,
   13: runStep13,
-  14: runStep14,
 }

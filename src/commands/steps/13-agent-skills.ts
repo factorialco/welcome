@@ -2,8 +2,8 @@ import { type SetupConfig } from '../../context/index.js'
 import { SKILL_REPOS } from '../constants.js'
 import { getErrorMessage, makeShTool, type ProgressCallback, type TaskResult } from '../helpers.js'
 
-/** Step 14: Install agent skills */
-export async function runStep14(
+/** Step 13: Install agent skills */
+export async function runStep13(
   config: SetupConfig,
   onProgress: ProgressCallback
 ): Promise<TaskResult> {
