@@ -102,21 +102,12 @@ export const SETUP_TASKS: SetupTask[] = [
   {
     id: 12,
     icon: '▸',
-    name: 'Conductor registry login',
-    description:
-      'docker login to the Azure registry with the Conductor images (before pulling them)',
-    dependsOn: [1, 2, 4],
+    name: 'Setup development environment',
+    description: 'Install deps, docker compose, DB setup, tmuxinator',
+    dependsOn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 13,
-    icon: '▸',
-    name: 'Setup development environment',
-    description:
-      'Install deps, docker compose (incl. conductor), DB setup + conductor:setup, tmuxinator',
-    dependsOn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-  },
-  {
-    id: 14,
     icon: '▸',
     name: 'Install agent skills',
     description: 'npx skills add for 5 skill repos',

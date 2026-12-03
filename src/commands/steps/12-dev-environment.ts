@@ -50,8 +50,8 @@ async function assertManagedRuby(shTool: ShTool, versionManager: VersionManager)
   }
 }
 
-/** Step 13: Setup development environment */
-export async function runStep13(
+/** Step 12: Setup development environment */
+export async function runStep12(
   config: SetupConfig,
   onProgress: ProgressCallback
 ): Promise<TaskResult> {
@@ -221,21 +221,6 @@ export async function runStep13(
       interactive: true,
       env: { REPO_ROOT: REPO_PATH },
     })
-
-    // Start the Conductor services (postgres + server). They currently sit
-    // behind the "conductor" compose profile, so bring them up explicitly by
-    // name with the profile enabled. The image pull relies on the Conductor
-    // ECR login having run in its dedicated step beforehand.
-    // (When the profile is dropped from the compose file, this can fold into
-    // the main `up` above.)
-    onProgress(6, 'Starting Conductor services (conductor-postgres, conductor)...')
-    const conductorUp = await shTool(
-      `direnv exec "${composeCwd}" ${composeCmd} up -d conductor-postgres conductor`,
-      { cwd: composeCwd, interactive: true, env: { REPO_ROOT: REPO_PATH } }
-    )
-    if (conductorUp.code !== 0) {
-      throw new Error('Failed to start Conductor services via docker compose.')
-    }
 
     // 5. Wait for MySQL
     onProgress(6, 'Waiting for MySQL readiness...')
