@@ -68,7 +68,7 @@ export const SETUP_TASKS: SetupTask[] = [
     id: 7,
     icon: '▸',
     name: 'Update secrets',
-    description: 'Retrieve secrets from AWS Secrets Manager',
+    description: 'Retrieve secrets from Azure Key Vault',
     dependsOn: [1, 4],
   },
   {
